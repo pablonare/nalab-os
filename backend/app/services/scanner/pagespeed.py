@@ -1,6 +1,7 @@
 import os
 import requests
 from dotenv import load_dotenv
+from app.models.pagespeed import Metrics, PageSpeedResult
 
 
 load_dotenv()
@@ -40,89 +41,35 @@ class PageSpeedAnalyzer:
             params=params,
             timeout=60
         )
-
-
         if response.status_code != 200:
             return {
                 "error": "PageSpeed API error",
                 "status": response.status_code,
                 "details": response.json()
             }
-
-
         data = response.json()
 
-        lighthouse = data.get(
-            "lighthouseResult",
-            {}
-        )
 
+        lighthouse = data.get("lighthouseResult", {})
+        categories = lighthouse.get("categories", {})
+        audits = lighthouse.get("audits", {})
 
-        categories = lighthouse.get(
-            "categories",
-            {}
-        )
+        metrics = {
+            "first_contentful_paint": audits.get("first-contentful-paint", {}).get("displayValue"),
 
+            "largest_contentful_paint": audits.get("largest-contentful-paint", {}).get("displayValue"),
 
-        print("CATEGORIES:", categories.keys())
+            "total_blocking_time": audits.get("total-blocking-time", {}).get("displayValue"),
 
+            "cumulative_layout_shift": audits.get("cumulative-layout-shift", {}).get("displayValue"),
 
-        audits = lighthouse.get(
-            "audits",
-            {}
-        )
-
-
-        return {
-            "performance": get_score(
-                categories,
-                "performance"
-            ),
-
-            "seo": get_score(
-                categories,
-                "seo"
-            ),
-
-            "accessibility": get_score(
-                categories,
-                "accessibility"
-            ),
-
-            "best_practices": get_score(
-                categories,
-                "best-practices"
-            ),
-
-            "metrics": {
-
-                "first_contentful_paint": audits.get(
-                    "first-contentful-paint",
-                    {}
-                ).get("displayValue"),
-
-
-                "largest_contentful_paint": audits.get(
-                    "largest-contentful-paint",
-                    {}
-                ).get("displayValue"),
-
-
-                "total_blocking_time": audits.get(
-                    "total-blocking-time",
-                    {}
-                ).get("displayValue"),
-
-
-                "cumulative_layout_shift": audits.get(
-                    "cumulative-layout-shift",
-                    {}
-                ).get("displayValue"),
-
-
-                "speed_index": audits.get(
-                    "speed-index",
-                    {}
-                ).get("displayValue"),
-            }
+            "speed_index": audits.get("speed-index", {}).get("displayValue"),
         }
+
+        return PageSpeedResult(
+            performance=get_score(categories, "performance"),
+            seo=get_score(categories, "seo"),
+            accessibility=get_score(categories, "accessibility"),
+            best_practices=get_score(categories, "best-practices"),
+            metrics=metrics,
+        )

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NALABS Audit Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+    <h1>NALABS</h1>
+
+    <h2>Website Audit Report</h2>
+
+    <p>{{ url }}</p>
+
+    <p>
+        Generated: {{ generated_date }}
+    </p>
+
+</div>
+
+<div class="page">
+
+    <h2>
+        Website Performance Overview
+    </h2>
+
+
+    <p>
+        Performance: {{ performance }}
+    </p>
+
+
+    <p>
+        SEO: {{ seo }}
+    </p>
+
+
+    <p>
+        Accessibility: {{ accessibility }}
+    </p>
+
+
+    <p>
+        Best Practices: {{ best_practices }}
+    </p>
+
+
+</div>
+
+<div class="page">
+
+    <h2>Key Metrics</h2>
+
+
+    <div class="metrics">
+
+
+        <div class="metric">
+            <p>First Contentful Paint</p>
+            <h3>{{ metrics.get("first_contentful_paint") }}</h3>
+        </div>
+
+
+        <div class="metric">
+            <p>Largest Contentful Paint</p>
+            <h3>{{ metrics.get("largest_contentful_paint") }}</h3>
+        </div>
+
+
+        <div class="metric">
+            <p>Total Blocking Time</p>
+            <h3>{{ metrics.get("total_blocking_time") }}</h3>
+        </div>
+
+
+        <div class="metric">
+            <p>Cumulative Layout Shift</p>
+            <h3>{{ metrics.get("cumulative_layout_shift") }}</h3>
+        </div>
+
+
+        <div class="metric">
+            <p>Speed Index</p>
+            <h3>{{ metrics.get("speed_index") }}</h3>
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

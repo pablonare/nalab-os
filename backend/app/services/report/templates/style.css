@@ -1,0 +1,30 @@
+@page {
+    size: A4;
+    margin: 0;
+}
+
+
+html, body {
+
+    margin:0;
+    padding:0;
+
+}
+
+
+.page {
+
+    width:210mm;
+
+    height:297mm;
+
+    box-sizing:border-box;
+
+    overflow:hidden;
+
+}
+
+.page:not(:last-child) {
+  break-after: page;
+  page-break-after: always;
+}
