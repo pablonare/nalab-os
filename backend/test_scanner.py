@@ -1,6 +1,6 @@
-from app.services.scanner.service import ScannerService 
-from app.services.report.html_generator import HTMLReportGenerator
-from app.services.report.pdf_generator import PDFReportGenerator
+from services.scanner.service import ScannerService 
+from services.report.html_generator import HTMLReportGenerator
+from services.report.pdf_generator import PDFReportGenerator
 
 
 
@@ -11,8 +11,8 @@ result = ScannerService.scan(
 # 1. Generar HTML
 html_file = HTMLReportGenerator.generate(result)
 
-# 2. Crear PDF
-pdf_file = PDFReportGenerator.generate(html_file)
+# # 2. Crear PDF
+# pdf_file = PDFReportGenerator.generate(html_file)
 
 
 
